@@ -1,10 +1,11 @@
 import { createIoCContainer } from './ioc';
-import type { Users } from './services/users';
-import type { User} from './types';
+import type { User } from './types';
 
+const ioc = createIoCContainer();
 
-const renderUsers = async (userService: Users) => {
-  const users = await userService.getUsers();
+const renderUsers = async () => {
+  const usersService = ioc.resolve('users');
+  const users = await usersService.getUsers();
 
   const listNode = document.getElementById('users-list');
 
@@ -20,13 +21,13 @@ const app = () => {
   const config = (window as any).__CONFIG__;
   delete (window as any).__CONFIG__;
 
-  const ioc = createIoCContainer(config.api);
+  ioc.register('config', config.api);
 
-  ioc.resolve('logger').info('Page is loaded.');
-
-  renderUsers(ioc.resolve('users'));
+  renderUsers();
 };
 
 window.onload = (event: Event) => {
+  ioc.resolve('logger').info('Page is loaded.');
+
   app();
 };
