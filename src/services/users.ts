@@ -1,12 +1,13 @@
-import { HTTP } from './http';
+import type { HTTP } from './http';
 
 import type { ApiConfig, User } from '../types';
 export class Users {
   http: HTTP;
   apiConfig: ApiConfig;
+  static $inject = ['http', 'config'];
 
-  constructor(apiConfig: ApiConfig) {
-    this.http = new HTTP(apiConfig);
+  constructor(http: HTTP, apiConfig: ApiConfig) {
+    this.http = http;
     this.apiConfig = apiConfig;
   }
 
